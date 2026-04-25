@@ -1,0 +1,26 @@
+{
+  "name": "nexusflow-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NexusFlow AI — Autonomous Supply Chain Brain for SMBs",
+  "packageManager": "pnpm@9.15.1",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter \"./apps/*\" run dev",
+    "dev:web": "pnpm --filter @nexusflow/web dev",
+    "dev:api": "pnpm --filter @nexusflow/api start:dev",
+    "build": "pnpm --filter @nexusflow/db run generate && pnpm --filter @nexusflow/db run build && pnpm -r --filter \"./apps/*\" run build",
+    "lint": "pnpm -r --filter \"./apps/*\" run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "db:generate": "pnpm --filter @nexusflow/db run generate",
+    "db:migrate": "pnpm --filter @nexusflow/db run migrate",
+    "db:seed": "pnpm --filter @nexusflow/db run seed"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}
